@@ -5,6 +5,8 @@
         TASK:
         1. Display student name and age via <p> tag.
       -->
+      <p>{{ student.name }}</p>
+      <p>Age: {{ student.age }}</p>
     </div>
     <button @click="$emit('remove')" class="remove-btn">✖</button>
   </div>
@@ -12,8 +14,8 @@
 
 <script setup>
 defineProps({
-  student: Object
-})
+  student: Object,
+});
 </script>
 
 <style scoped>

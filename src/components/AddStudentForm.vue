@@ -1,5 +1,8 @@
 <template>
   <form class="form" @submit.prevent="submitForm">
+    <input type="text" v-model="name" placeholder="Student name" required />
+    <input type="number" v-model="age" placeholder="Age" required />
+    <button type="submit">Add</button>
     <!--
       TASK:
       1. Add two input fields:
@@ -13,18 +16,18 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from "vue";
 
-const name = ref('')
-const age = ref(null)
+const name = ref("");
+const age = ref(null);
 
-const emit = defineEmits(['add-student'])
+const emit = defineEmits(["add-student"]);
 
 const submitForm = () => {
-  emit('add-student', { name: name.value, age: age.value })
-  name.value = ''
-  age.value = null
-}
+  emit("add-student", { name: name.value, age: age.value });
+  name.value = "";
+  age.value = null;
+};
 </script>
 
 <style scoped>
